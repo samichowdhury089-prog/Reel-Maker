@@ -1,43 +1,55 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Reel Studio</title>
+<script>{let t;try{t=localStorage.theme}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
 <style>
-body{margin:0;background:#0a1030;color:#e8ecff;font:15px/1.5 "Segoe UI",Nirmala UI,sans-serif}
-main{max-width:980px;margin:auto;padding:24px}h1{margin:0;font-size:34px}header p{color:#5ee7ff;margin:0 0 20px}
-section{background:#101a45;border:1px solid #273675;border-radius:14px;padding:18px;margin:14px 0}
-button,select,input{font:inherit;border-radius:8px;border:1px solid #3a4a94;background:#070b22;color:inherit;padding:7px 11px;margin:3px}
-button{cursor:pointer}.go{background:linear-gradient(90deg,#22d3ee,#8b5cf6);color:#050818;border:0;font-weight:700}button:disabled{opacity:.4}
-#drop{border:2px dashed #5ee7ff;text-align:center;padding:28px}#drop.on{background:#192a6b}
-#src{max-width:100%;max-height:320px}progress{width:100%;accent-color:#8b5cf6}
+:root{color-scheme:light;--bg:#f6f5f3;--panel:#fff;--field:#fff;--text:#1f1d1a;--muted:#6b665e;--line:#dedad3;--edge:#9a948a;--accent:#c2410c;--on:#fff;--err:#b42318;--note:#fdf3d8;--noteline:#dcb75a;--notetext:#5c4305}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151413;--panel:#201f1d;--field:#151413;--text:#f1eeea;--muted:#aaa49b;--line:#383530;--edge:#777067;--accent:#ff8a4c;--on:#1c1006;--err:#ff9b8f;--note:#2c2513;--noteline:#8a6d24;--notetext:#f5dfa3}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Nirmala UI,sans-serif}
+main{max-width:980px;margin:auto;padding:24px}h1{margin:0;font-size:34px}h2{margin:0 0 10px;font-size:18px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}header p{color:var(--muted);margin:0 0 20px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+button,select,input{font:inherit;border-radius:8px;border:1px solid var(--edge);background:var(--field);color:inherit;padding:7px 11px;margin:3px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}button:disabled{opacity:.4}
+input[type=range],progress{accent-color:var(--accent)}input[type=range]{padding:0}::placeholder{color:var(--muted);opacity:1}
+#drop{border:2px dashed var(--edge);text-align:center;padding:28px}#drop.on{border-color:var(--accent)}
+#src{max-width:100%;max-height:320px}progress{width:100%}
+.reelbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 #gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:#070b22;border-radius:12px;padding:10px}.card video{width:100%;aspect-ratio:9/16}.card input[type=text]{width:90%}
-#yt{display:flex;flex-wrap:wrap}#yt input{flex:1;min-width:240px}.tabs button[aria-selected=true]{background:#5ee7ff;color:#050818;font-weight:700}
-#list{padding-left:22px}.hint{color:#a9b5e6;font-size:13px}.time{width:90px}
-.note{border:1px solid #f5b942;background:#2b2412;color:#ffe3a3;border-radius:14px;padding:12px 18px}.note summary{cursor:pointer;font-weight:700}.note ul{margin:8px 0 0;padding-left:20px}
-#err{color:#ff8fa3;font-weight:600}[hidden]{display:none!important}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}.card video,.card canvas{width:100%;aspect-ratio:9/16;display:block}.adj{display:flex;align-items:center;gap:6px}.style{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#demo{height:64px;display:flex;align-items:center;margin:6px 3px;overflow:hidden;white-space:nowrap;line-height:1}.adj select{flex:1;min-width:0}.capall{max-width:440px;margin-top:6px}.adj input{flex:1;min-width:0}.adj output{width:44px;text-align:right}.card input[type=text]{width:90%}
+#yt{display:flex;flex-wrap:wrap}#yt input{flex:1;min-width:240px}.tabs button[aria-selected=true]{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:700}
+#list{padding-left:22px}.hint{color:var(--muted);font-size:13px}.time{width:90px}
+.note{border:1px solid var(--noteline);background:var(--note);color:var(--notetext);border-radius:14px;padding:12px 18px}.note summary{cursor:pointer;font-weight:700}.note ul{margin:8px 0 0;padding-left:20px}
+#err{color:var(--err);font-weight:600}[hidden]{display:none!important}
 </style>
-<main><header><h1>AI Reel Studio</h1><p>Turn Long Videos Into Engaging Reels</p></header>
+<main><header><div><h1>AI Reel Studio</h1><p>Turn Long Videos Into Engaging Reels</p></div><button id="theme"></button></header>
 <details class="note" id="req" open><summary>Requirements</summary><ul>
 <li>Chrome or Edge on a Mac or Windows computer. Phones and tablets are not supported.</li>
 <li>AI mode: 16 GB of memory recommended, and about 3 GB of free disk space for a one-time model download.</li>
 <li>Internet for YouTube links and the first setup.</li></ul></details>
-<section><b>YouTube link</b><form id="yt"><input id="url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube link"><button class="go" id="fetch">Load video</button></form>
+<section><h2>1. Add a video</h2><form id="yt"><input id="url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube link"><button class="go" id="fetch">Load video</button></form>
 <span class="hint">Use videos you own or have permission to reuse.</span></section>
 <section id="drop">Or drop an MP4, MOV or WebM here. Maximum 500 MB.<br><button id="pick">Upload video</button><input type="file" id="file" accept="video/mp4,video/quicktime,video/webm" hidden></section>
 <div id="err" role="alert"></div>
+<section id="prog" hidden><div id="stage" role="status"></div><div id="running"><progress id="bar" max="1"></progress><button id="stop">Stop</button></div><div id="finished" hidden><button class="go" id="see">See reels</button></div></section>
 <section id="info" hidden><video id="src" controls></video><div id="meta"></div><button id="remove">Remove video</button></section>
-<section><b>Settings</b><br>
+<section><h2>2. Choose settings</h2>
 <label>Quality <select id="res"><option value="720">720 × 1280 (faster)</option><option value="1080">1080 × 1920</option></select></label>
-<label>Subtitles (AI mode) <select id="subs"><option value="">Off</option><option value="orig">Spoken language</option><option value="Bengali">Bengali translation (rough, slow)</option><option value="English">English translation</option></select></label></section>
-<section><div class="tabs" role="tablist"><button role="tab" id="tabCustom" aria-selected="true">Custom</button><button role="tab" id="tabAi" aria-selected="false">AI</button></div>
+<label>Subtitles (AI mode) <select id="subs"><option value="">Off</option><option value="orig">Spoken language</option><option value="Bengali">Bengali translation (rough, slow)</option><option value="English">English translation</option></select></label>
+<div class="style"><b>Caption style</b><br>
+<label>Font <select id="font"></select></label><label>or any font name <input id="fontname" placeholder="For example: Rubik"></label><button id="addfont">Use this font</button><button id="fontfile">Use a font file</button><input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2" hidden>
+<div id="demo" aria-label="Caption font preview">CAPTION</div>
+<span class="hint">Fonts that are not on this computer are loaded from Google Fonts, which is free.</span>
+<label class="adj capall">Size <input type="range" id="capsize" min=".5" max="1.7" step=".05" value="1"><output id="capout">100%</output></label><span class="hint">Long words stop growing at the edge of the frame. New reels use this style, and you can change each one separately.</span></div></section>
+<section><h2>3. Make reels</h2><div class="tabs" role="tablist"><button role="tab" id="tabCustom" aria-selected="true">Custom</button><button role="tab" id="tabAi" aria-selected="false">AI</button></div>
 <div id="paneCustom" role="tabpanel">Type the start and end, or play the video above and use the buttons.<br>
 <label>Start <input class="time" id="from" placeholder="0:00"></label><button id="ms">Use current time</button>
 <label>End <input class="time" id="to" placeholder="0:45"></label><button id="me">Use current time</button><br>
 <label>One-word caption <input id="cap" placeholder="Automatic"></label><button id="add">Add another reel</button>
 <ol id="list"></ol><button class="go" id="make">Generate reels</button></div>
-<div id="paneAi" role="tabpanel" hidden>AI finds every usable moment in the video and makes a reel of about 45 seconds from each.<br>
+<div id="paneAi" role="tabpanel" hidden>AI finds every usable moment in the video and makes a reel from each.<br>
+<label>Reel length <input class="time" type="number" id="len" min="10" max="300" step="1" value="45" inputmode="numeric"> seconds</label> <span class="hint">Any number from 10 to 300. Reels are never longer than this, but may be a little shorter to end on a full sentence.</span><br>
 <span class="hint">Free and open source: runs on this computer, no account or API key. The first use downloads the AI model (2.5 GB), plus a speech model (0.6 GB) if the video has no YouTube subtitles.</span><br>
 <button class="go" id="ai">Generate all reels</button></div></section>
-<section id="prog" hidden><div id="stage"></div><progress id="bar" max="1"></progress><button id="stop">Stop</button></section>
-<section><b>Your reels</b> <button id="zip" disabled>Download all (ZIP)</button><div id="gal">No reels yet.</div></section></main>
+<section><h2>4. Check and download</h2><div class="reelbar"><button class="go" id="zip" disabled>Download ZIP</button><button id="applyall" disabled title="Uses the font and size chosen in step 2">Apply step 2 font and size to all</button><button id="stop2" hidden>Stop</button><span id="zipmsg" class="hint" role="status"></span></div><div id="gal">No reels yet.</div></section></main>
 <script>/*!
  * Copyright (c) 2026-present, Vanilagy and contributors
  *
@@ -98,23 +110,29 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 
 </script>
 <script>
-const M=Mediabunny,$=id=>document.getElementById(id),MAX=45;
-let file,dur=0,reels=[],busy=false,cancelled=false,queue=[],count=0,transcript=null,videoTitle='',active=null;
+const M=Mediabunny,$=id=>document.getElementById(id);
+let file,dur=0,fit=1,reels=[],busy=false,cancelled=false,queue=[],count=0,transcript=null,videoTitle='',active=null;
 const fmt=s=>`${String(s/60|0).padStart(2,'0')}:${(s%60).toFixed(1).padStart(4,'0')}`;
-const err=m=>$('err').textContent=m||'';
-function stage(t,p){$('prog').hidden=false;$('stage').textContent=t;p==null?$('bar').removeAttribute('value'):$('bar').value=p}
+const err=m=>{$('err').textContent=m||'';if(m)$('err').scrollIntoView({block:'nearest'})};
+const working=on=>{$('running').hidden=!on;$('finished').hidden=on};
+// One rule for the whole page: button, then its progress or message, then the result.
+// dock() puts messages and progress right below the step that was used. Work on finished reels reports next to the ZIP button.
+let inList=false;
+const dock=(step,...ids)=>{const next=step==='load'?$('info'):$(step==='settings'?'ai':'gal').closest('section');ids.forEach(id=>next.before($(id)))};
+function finish(t){$('prog').hidden=inList;$('stop2').hidden=true;$('zipmsg').textContent=inList?t:'';$('stage').textContent=t;working(false)}
+function stage(t,p){$('prog').hidden=inList;$('stop2').hidden=!inList;$('zipmsg').textContent=inList?t:'';working(true);$('stage').textContent=t;p==null?$('bar').removeAttribute('value'):$('bar').value=p}
 const check=()=>{if(cancelled)throw Error('Stopped.')};
 const open=()=>new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(file)});
 function clear(){reels.forEach(r=>URL.revokeObjectURL(r.url));reels=[];count=0;transcript=null;videoTitle='';queue=[];$('from').value=$('to').value=$('cap').value='';drawQueue();draw()}
 async function load(f,max=500){
- if(busy||!f)return;err();
+ if(busy||!f)return;dock('load','err','prog');err();
  if(f.size>max*1048576)return err(`This file is larger than ${max} MB. Choose a smaller video.`);
  if(!/\.(mp4|mov|webm)$/i.test(f.name))return err('Choose an MP4, MOV or WebM file.');
  if(!window.VideoEncoder)return err('This browser cannot encode video. Use a current Chrome or Edge.');
  stage('Validating video');
  try{file=f;const i=open(),v=await i.getPrimaryVideoTrack();
   if(!v||!await v.canDecode())throw Error('This browser cannot decode the video codec. Convert it to H.264 MP4.');
-  dur=await i.computeDuration();clear();
+  fit=Math.min(v.displayWidth,v.displayHeight)/Math.max(v.displayWidth,v.displayHeight);dur=await i.computeDuration();clear();
   URL.revokeObjectURL($('src').src);$('src').src=URL.createObjectURL(f);$('info').hidden=false;
   $('meta').textContent=`${f.name}, ${(f.size/1048576).toFixed(1)} MB, ${fmt(dur)}, ${v.displayWidth} × ${v.displayHeight}`;
  }catch(e){file=null;$('info').hidden=true;err(e.message)}
@@ -129,21 +147,58 @@ function uniqueCaption(ideas,text,used=taken()){
  for(const c of [...ideas,...keywords(text),...keywords(videoTitle),...FALLBACK]){const w=oneWord(c);if(w&&!used.has(w))return w}
  let n=2;while(used.has('REEL'+n))n++;return 'REEL'+n}
 const spoken=(a,b)=>(transcript||[]).filter(l=>l.end>a&&l.start<b).map(l=>l.text).join(' ');
-function drawCaption(x,W,H,text){const band=(H-W)/2;let size=W*.2;const font=()=>x.font=`900 ${size}px "Arial Black","Nirmala UI","Segoe UI",Impact,sans-serif`;
- font();const w=x.measureText(text).width;if(w>W*.88){size*=W*.88/w;font()}
- x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*.16;x.strokeStyle='#000';x.fillStyle='#ffe14d';
- x.strokeText(text,W/2,band*.56);x.fillText(text,W/2,band*.56);x.textBaseline='alphabetic'}
+// Fonts come from this computer, from Google Fonts (free) or from a file. '' is the standard caption font.
+const FONTS=['Impact','Anton','Archivo Black','Baloo Da 2','Bangers','Bebas Neue','Georgia','Hind Siliguri','Lobster','Luckiest Guy','Montserrat','Noto Sans Bengali','Oswald','Pacifico','Permanent Marker','Playfair Display','Poppins','Roboto Slab'],loadedFonts=new Set(['']);
+const cleanFont=n=>String(n).replace(/["\\;{}<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+function installed(font){return['monospace','serif'].every(base=>{const w=f=>{s.font=f;return s.measureText('mmmMWQ@lli 0123').width};return w(`40px "${font}",${base}`)!==w(`40px ${base}`)})}
+// Makes a font usable and returns its exact name.
+async function useFont(wanted){const n=cleanFont(wanted);if(loadedFonts.has(n))return n;
+ if(installed(n)){loadedFonts.add(n);return n}
+ for(const fam of new Set([n,n.replace(/(^|\s)\S/g,c=>c.toUpperCase())]))for(const weight of[':wght@900',':wght@800',':wght@700','']){
+  if(loadedFonts.has(fam))return fam;let res;
+  try{res=await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(fam)}${weight}&display=block`)}catch{continue} // Google's "no such font" reply also lands here, because it lacks CORS headers
+  if(!res.ok)continue;
+  const css=document.createElement('style');css.textContent=(await res.text()).replace(/font-weight:\s*\d+/g,'font-weight:900');document.head.append(css);
+  await document.fonts.load(capFont(40,fam),'ABC');loadedFonts.add(fam);return fam}
+ const online=await fetch('https://fonts.googleapis.com/css2?family=Roboto').then(a=>a.ok,()=>false);
+ if(!online)throw Error(`${n} is not on this computer, and Google Fonts cannot be reached. Check your internet connection.`);
+ throw Error(`Could not find a font called ${n}. Check the spelling, or use the font's file.`)}
+// Google splits fonts by alphabet, so fetch the part this caption needs before drawing it.
+const fontReady=r=>document.fonts.load(capFont(40,r.font),r.caption).catch(()=>{});
+function fontOptions(sel,value){sel.replaceChildren(new Option('Standard',''),...FONTS.map(f=>new Option(f)));sel.value=value}
+const capFont=(size,font)=>`900 ${size}px ${font?`"${font}",`:''}"Arial Black","Nirmala UI","Segoe UI",Impact,sans-serif`;
+// The automatic size of a caption (100%), and how far it can grow before it leaves the frame.
+function captionFit(x,W,text,font){x.font=capFont(W*.2,font);const w=x.measureText(text).width,auto=W*.2*Math.min(1,W*.88/w);
+ return{auto,max:Math.max(1,Math.min(W*.2*W*.94/w,W*.34)/auto)}}
+function drawCaption(x,W,H,text,scale,font){const y=(H-W)/2*.56,f=captionFit(x,W,text,font),size=f.auto*Math.min(scale,f.max);
+ x.font=capFont(size,font);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*.16;x.strokeStyle='#000';x.fillStyle='#ffe14d';
+ x.strokeText(text,W/2,y);x.fillText(text,W/2,y);x.textBaseline='alphabetic'}
 function wrap(x,text,w){const out=[];let l='';for(const word of text.split(/\s+/)){const t=l?l+' '+word:word;if(l&&x.measureText(t).width>w){out.push(l);l=word}else l=t}out.push(l);return out}
-async function render(r){
- const W=+$('res').value,H=W*16/9,c=new OffscreenCanvas(W,H),x=c.getContext('2d'),small=new OffscreenCanvas(180,320),s=small.getContext('2d');
+// Draws one reel frame: blurred background, then the video in the middle square, moved and zoomed as chosen, then the caption.
+// Zoom 1 fills the square, higher crops closer, and fit shows the whole picture.
+const small=new OffscreenCanvas(180,320),s=small.getContext('2d');
+function compose(x,W,H,f,r){
+ const w=f.displayWidth,h=f.displayHeight,k=Math.max(180/w,320/h)*1.12,z=W/Math.min(w,h)*Math.max(r.zoom,fit),top=(H-W)/2;
+ s.filter='blur(6px) brightness(.6)';f.draw(s,(180-w*k)/2,(320-h*k)/2,w*k,h*k);x.drawImage(small,0,0,W,H);
+ x.save();x.beginPath();x.rect(0,top,W,W);x.clip();f.draw(x,(W-w*z)*r.fx,top+(W-h*z)*r.fy,w*z,h*z);x.restore();
+ drawCaption(x,W,H,r.caption,r.cap,r.font)}
+async function preview(r,card){
+ const v=card.querySelector('video');let c=card.querySelector('canvas');
+ if(!c){c=document.createElement('canvas');c.width=360;c.height=640;c.hidden=true;v.after(c);
+  const at=r.start+Math.min(v.currentTime,r.end-r.start-.1);
+  try{const sample=await new M.VideoSampleSink(await open().getPrimaryVideoTrack()).getSample(at),still=new OffscreenCanvas(sample.displayWidth,sample.displayHeight);
+   sample.draw(still.getContext('2d'),0,0);sample.close();
+   c.frame={displayWidth:still.width,displayHeight:still.height,draw:(x,...a)=>x.drawImage(still,...a)}}catch{c.remove();return}
+  v.pause();v.hidden=true;c.hidden=false;card.querySelector('.unsaved').hidden=false}
+ const look={...r,caption:oneWord(r.draft)||r.caption};await fontReady(look);
+ if(c.frame)compose(c.getContext('2d'),360,640,c.frame,look)}
+async function render(reel){
+ const r={...reel};reel.dirty=false;try{await fontReady(r);
+ const W=+$('res').value,H=W*16/9,c=new OffscreenCanvas(W,H),x=c.getContext('2d');
  const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
  const conv=await M.Conversion.init({input:open(),output,trim:{start:r.start,end:r.end},
   video:{codec:'avc',bitrate:W>720?8e6:4e6,forceTranscode:true,processedWidth:W,processedHeight:H,process:f=>{
-   const w=f.displayWidth,h=f.displayHeight,k=Math.max(180/w,320/h)*1.12;
-   s.filter='blur(6px) brightness(.6)';f.draw(s,(180-w*k)/2,(320-h*k)/2,w*k,h*k);
-   x.drawImage(small,0,0,W,H);
-   const q=Math.min(w,h);f.draw(x,(w-q)*r.fx,(h-q)*r.fy,q,q,0,(H-W)/2,W,W);
-   drawCaption(x,W,H,r.caption);
+   compose(x,W,H,f,r);
    const t=r.start+f.timestamp,line=r.subs.find(a=>t>=a.start&&t<a.end);
    if(line){x.font=`700 ${W*.046}px "Nirmala UI","Segoe UI",sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=W*.01;x.strokeStyle='#000';x.fillStyle='#fff';
     wrap(x,line.text,W*.9).slice(0,4).forEach((l,n)=>{const y=(H+W)/2+W*.08+n*W*.064;x.strokeText(l,W/2,y);x.fillText(l,W/2,y)})}
@@ -152,16 +207,17 @@ async function render(r){
  if(!conv.isValid||conv.discardedTracks.some(d=>d.track.type!=='subtitle'&&d.reason!=='max_track_count_of_type_reached'))throw Error('This browser cannot convert the video or audio track: '+conv.discardedTracks.map(d=>d.reason));
  conv.onProgress=p=>stage(`Rendering reel ${r.n}: ${r.caption} (${Math.round(p*100)}%)`,p);
  active=conv;check();await conv.execute();active=null;
- URL.revokeObjectURL(r.url);r.blob=new Blob([output.target.buffer],{type:'video/mp4'});r.url=URL.createObjectURL(r.blob);r.size=`${W} × ${H}`}
-async function job(fn){
- if(busy)return;if(!file)return err('Load a YouTube link or upload a video first.');
- busy=true;cancelled=false;err();lock(true);
- try{await fn();stage('Processing completed',1)}catch(e){err(cancelled?'Stopped.':e.message);$('prog').hidden=true}
- busy=false;active=null;lock(false);draw()}
-const lock=on=>['ai','make','add','fetch','pick','zip'].forEach(id=>$(id).disabled=on);
-const newReel=(start,end,title,caption,subs=[])=>({n:++count,start,end,title:title||'',caption,subs,fx:.5,fy:.5});
-// Renders each clip, then downloads everything as one ZIP. Finished reels survive a stop or an error.
-async function renderAll(clips){for(const r of clips){check();await render(r);reels.push(r);draw()}stage('Building ZIP');await zipAll()}
+ URL.revokeObjectURL(reel.url);reel.blob=new Blob([output.target.buffer],{type:'video/mp4'});reel.url=URL.createObjectURL(reel.blob);reel.size=`${W} × ${H}`
+ }catch(e){reel.dirty=true;throw e}}
+async function job(fn,list=false){
+ if(busy)return;inList=list;dock('make','err','prog');if(!file)return err('Load a YouTube link or upload a video first.');
+ busy=true;cancelled=false;err();lock(true);stage('Getting ready');if(!inList)$('prog').scrollIntoView({block:'nearest'});
+ try{const text=await fn();finish(text||`Done. ${reels.length===1?'Your reel is':`${reels.length} reels are`} ready below. Make any changes you like, then use Download ZIP.`)}catch(e){err(cancelled?'Stopped.':e.message);$('prog').hidden=$('stop2').hidden=true;$('zipmsg').textContent=''}
+ busy=false;active=null;inList=false;lock(false);draw()}
+const lock=on=>['ai','make','add','fetch','pick','zip','applyall','addfont','fontfile'].forEach(id=>$(id).disabled=on);
+const newReel=(start,end,title,caption,subs=[])=>({n:++count,start,end,title:title||'',caption,subs,fx:.5,fy:.5,zoom:1,cap:+$('capsize').value,font:$('font').value});
+// Finished reels survive a stop or an error.
+async function renderAll(clips){for(const r of clips){check();await render(r);reels.push(r);draw()}}
 const needServer=()=>{if(!location.protocol.startsWith('http'))throw Error('This needs the local server. Run "npm start" in the project folder, then open http://localhost:3000.')};
 // Calls the local server, which answers with progress lines and then a result. Stop cancels it.
 async function call(path,body){
@@ -191,14 +247,15 @@ async function translate(lines,lang){const out=[];
   part.forEach((l,i)=>out.push({...l,text:t[i]}))}
  return out}
 async function analyze(){
+ const MAX=+$('len').value,opening=Math.min(30,MAX*2/3); // the reel may open anywhere in the first part of what the AI is shown
  needServer();const seg=transcript||=await transcribe();await call('/api/ai/prepare',{needs:'llm'});
- // Walk through the video: show the AI the next 80 seconds, let it choose where a reel should open, cut about 45 seconds, continue after it.
+ // Walk through the video: show the AI the next part, let it choose where a reel should open, cut the chosen length, continue after it.
  const picked=[],used=new Set(taken());let free=0,k=0;
  while(k<seg.length){check();
   stage(`Finding reels, ${fmt(seg[k].start)} of ${fmt(dur)} checked, ${picked.length} found`,seg[k].start/dur);
-  const from=seg[k].start;let z=k;while(z<seg.length&&seg[z].start<from+80)z++;
-  let openers=k;while(openers<z&&seg[openers].start<from+30)openers++;
-  const out=await ask(`You cut a long video into 45-second reels and want as many usable reels as possible. You get the next part of the transcript as numbered lines.
+  const from=seg[k].start;let z=k;while(z<seg.length&&seg[z].start<from+MAX+35)z++;
+  let openers=k;while(openers<z&&seg[openers].start<from+opening)openers++;
+  const out=await ask(`You cut a long video into ${MAX}-second reels and want as many usable reels as possible. You get the next part of the transcript as numbered lines.
 topic: what this part is about, in a few words.
 usable: true if a viewer could enjoy or learn something from it. false only for greetings, credits, sponsor messages, applause, music or empty filler.
 start: the number of the line where the reel should open. Choose the earliest line that begins a new sentence or thought.
@@ -206,12 +263,12 @@ title: a short title in the language of the transcript.
 captions: three different single words in the language of the transcript, each strong, specific and true to this part. Never a name of the speaker and never one of the used words.`,
    `Video: ${videoTitle||'unknown'}\nUsed words: ${[...used].slice(-60).join(', ')||'none'}\n\n${seg.slice(k,z).map((g,j)=>`${k+j}: ${g.text}`).join('\n')}`,
    {topic:TEXT,usable:{type:'boolean'},start:{type:'integer',enum:Array.from({length:openers-k},(_,i)=>k+i)},title:TEXT,captions:{type:'array',items:WORD,minItems:3,maxItems:3}});
-  if(!out.usable){const next=from+30;while(k<seg.length&&seg[k].start<next)k++;continue}
-  // Finish on the last sentence that ends between 40 and 45 seconds when there is one.
+  if(!out.usable){const next=from+opening;while(k<seg.length&&seg[k].start<next)k++;continue}
+  // Finish on the last sentence that ends in the final ninth of the length (40 to 45 seconds for 45) when there is one.
   let start=Math.max(free,seg[out.start].start-.15),end=Math.min(dur,start+MAX);
   if(end-start<MAX)start=Math.max(free,end-MAX);
-  if(end-start<Math.min(20,dur-1))break;
-  for(let j=out.start;j<seg.length&&seg[j].end+.25<=start+MAX;j++)if(seg[j].end-start>=40&&/[.?!।…]["'”’]?$/.test(seg[j].text))end=Math.min(dur,seg[j].end+.25);
+  if(end-start<Math.min(MAX*.45,dur-1))break;
+  for(let j=out.start;j<seg.length&&seg[j].end+.25<=start+MAX;j++)if(seg[j].end-start>=MAX*8/9&&/[.?!।…]["'”’]?$/.test(seg[j].text))end=Math.min(dur,seg[j].end+.25);
   const caption=uniqueCaption(out.captions,spoken(start,end),used);used.add(caption);
   picked.push({start,end,title:out.title,caption,lines:seg.filter(l=>l.end>start&&l.start<end)});
   free=end;while(k<seg.length&&seg[k].start<free-.3)k++}
@@ -224,25 +281,36 @@ const name=r=>'Reel_'+String(r.n).padStart(2,'0')+'_'+r.caption;
 function save(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const srt=r=>r.subs.map((l,i)=>{const t=v=>new Date(Math.max(0,Math.min(v,r.end)-r.start)*1000).toISOString().slice(11,23).replace('.',',');return `${i+1}\n${t(l.start)} --> ${t(l.end)}\n${l.text}\n`}).join('\n');
 function draw(){
- $('zip').disabled=!reels.length;$('gal').textContent=reels.length?'':'No reels yet.';
+ $('zip').disabled=$('applyall').disabled=!reels.length;if(!reels.length&&!$('finished').hidden)$('prog').hidden=true;$('gal').textContent=reels.length?'':'No reels yet.';
  for(const r of reels){const d=document.createElement('div');d.className='card';
   d.innerHTML=`<b>${name(r)}</b><video controls preload="metadata" src="${r.url}"></video><div class="ttl"></div><label>Caption <input type="text"></label><div>${fmt(r.start)} to ${fmt(r.end)} (${(r.end-r.start).toFixed(1)}s)<br>${r.size}, subtitles ${r.subs.length?'on':'off'}</div>
-  <label>Crop left/right <input type="range" data-k="fx" min="0" max="1" step=".05" value="${r.fx}"></label><label>Crop up/down <input type="range" data-k="fy" min="0" max="1" step=".05" value="${r.fy}"></label><br><button>Re-render</button><button class="go">Download MP4</button><button>Delete</button>`;
-  d.querySelector('.ttl').textContent=r.title;const t=d.querySelector('input');t.value=r.caption;
-  d.querySelectorAll('[type=range]').forEach(e=>e.oninput=()=>r[e.dataset.k]=+e.value);
-  const[re,dl,del]=d.querySelectorAll('button');re.onclick=()=>{const w=oneWord(t.value);if(!w)return err('Type a one-word caption.');if(taken(r).has(w))return err(`Another reel already uses ${w}. Choose a different word.`);job(async()=>{const old=r.caption;r.caption=w;try{await render(r)}catch(e){r.caption=old;throw e}})};dl.onclick=()=>save(r.blob,name(r)+'.mp4');
-  del.onclick=()=>{if(busy)return;URL.revokeObjectURL(r.url);reels=reels.filter(a=>a!==r);draw()};$('gal').append(d)}}
+  <label class="adj">Font <select></select></label>
+  <label class="adj">Caption size <input type="range" data-k="cap" min=".5" step=".05"><output></output></label>
+  <label class="adj">Zoom <input type="range" data-k="zoom" min="${Math.floor(fit*20+.001)/20}" max="2" step=".05" value="${r.zoom}"><output></output></label>
+  <label class="adj">Left/right <input type="range" data-k="fx" min="0" max="1" step=".05" value="${r.fx}"></label><label class="adj">Up/down <input type="range" data-k="fy" min="0" max="1" step=".05" value="${r.fy}"></label>
+  <div class="unsaved hint" hidden>Preview. Saved when you press Re-render or download.</div><button>Re-render</button><button class="go">Download MP4</button><button>Delete</button>`;
+  d.querySelector('.ttl').textContent=r.title;const t=d.querySelector('input');t.value=r.draft??r.caption;
+  const cs=d.querySelector('[data-k=cap]'),[co,zo]=d.querySelectorAll('output');
+  const pct=()=>{const max=captionFit(s,720,oneWord(t.value)||r.caption,r.font).max;cs.max=Math.floor(max*20+.001)/20;cs.value=r.cap;co.textContent=Math.round(Math.min(r.cap,cs.max)*100)+'%';zo.textContent=Math.round(Math.max(r.zoom,fit)*100)+'%'};pct();
+  const changed=async()=>{r.dirty=true;pct();await preview(r,d);pct()};
+  t.oninput=()=>{r.draft=t.value;changed()};
+  const fs=d.querySelector('select');fontOptions(fs,r.font);fs.onchange=async()=>{dock('make','err');err();try{r.font=await useFont(fs.value);changed()}catch(e){fs.value=r.font;err(e.message)}};
+  d.querySelectorAll('[type=range]').forEach(e=>e.oninput=()=>{r[e.dataset.k]=+e.value;changed()});
+  const[re,dl,del]=d.querySelectorAll('button');re.onclick=()=>job(async()=>{await saveReel(r);return `${name(r)} is saved.`},true);dl.onclick=()=>{if(!r.dirty)return save(r.blob,name(r)+'.mp4');job(async()=>{await saveReel(r);save(r.blob,name(r)+'.mp4');return `${name(r)} is saved and downloaded.`},true)};
+  del.onclick=()=>{if(busy)return;URL.revokeObjectURL(r.url);reels=reels.filter(a=>a!==r);draw()};$('gal').append(d);if(r.dirty&&r.url)preview(r,d)}}
 $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
 const drop=$('drop');['dragover','dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.toggle('on',n==='dragover');if(n==='drop')load(e.dataTransfer.files[0])}));
 $('remove').onclick=()=>{if(busy)return;clear();$('prog').hidden=true;file=null;$('src').removeAttribute('src');$('src').load();$('info').hidden=true};
-$('ai').onclick=()=>job(analyze);
+$('ai').onclick=()=>{if(busy)return;const n=Number($('len').value);
+ if(!Number.isInteger(n)||n<10||n>300){dock('make','err');err('Type a reel length from 10 to 300 seconds, as a whole number.');return $('len').focus()}
+ job(analyze)};
 // Accepts 75, 1:15 or 1:02:03
 const parse=v=>{const p=v.trim().split(':');return p.length<4&&p.every(a=>/^\d+(\.\d+)?$/.test(a))?p.reduce((s,a)=>s*60+ +a,0):NaN};
 $('ms').onclick=()=>{if(file)$('from').value=fmt($('src').currentTime)};
 $('me').onclick=()=>{if(file)$('to').value=fmt($('src').currentTime)};
 function drawQueue(){$('list').replaceChildren(...queue.map(q=>{const li=document.createElement('li'),b=document.createElement('button');
  li.textContent=`${fmt(q.start)} to ${fmt(q.end)}, caption: ${q.caption||'automatic'} `;b.textContent='Remove';b.onclick=()=>{if(busy)return;queue=queue.filter(a=>a!==q);drawQueue()};li.append(b);return li}))}
-function addRange(){err();
+function addRange(){dock('make','err');err();
  if(!file)return err('Load a YouTube link or upload a video first.'),false;
  const start=parse($('from').value),end=Math.min(parse($('to').value),dur),caption=oneWord($('cap').value);
  if(isNaN(start)||isNaN(end))return err('Enter the start and end as minutes and seconds, for example 1:15.'),false;
@@ -254,12 +322,17 @@ $('make').onclick=()=>{if(busy)return;
  if(($('from').value||$('to').value||!queue.length)&&!addRange())return;
  job(async()=>{const todo=[...queue];for(const q of todo)q.caption||=uniqueCaption([],spoken(q.start,q.end));
   while(queue.length){check();const q=queue[0],r=newReel(q.start,q.end,'',q.caption);await render(r);queue.shift();reels.push(r);drawQueue();draw()}
-  stage('Building ZIP');await zipAll()})};
+  })};
 function tab(ai){$('paneAi').hidden=!ai;$('paneCustom').hidden=ai;$('tabAi').setAttribute('aria-selected',ai);$('tabCustom').setAttribute('aria-selected',!ai)}
+// Follows the computer's setting until the user picks a theme.
+const root=document.documentElement,showTheme=t=>{root.dataset.theme=t;$('theme').textContent=t==='dark'?'Light theme':'Dark theme'};
+showTheme(root.dataset.theme);
+$('theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';showTheme(t);try{localStorage.theme=t}catch{}};
+matchMedia('(prefers-color-scheme: dark)').onchange=e=>{let t;try{t=localStorage.theme}catch{}if(!t)showTheme(e.matches?'dark':'light')};
 // Stays closed once the user has closed it.
 try{$('req').open=localStorage.req!=='closed';$('req').ontoggle=()=>localStorage.req=$('req').open?'open':'closed'}catch{}
 $('tabAi').onclick=()=>tab(true);$('tabCustom').onclick=()=>tab(false);
-$('yt').onsubmit=async e=>{e.preventDefault();if(busy)return;err();
+$('yt').onsubmit=async e=>{e.preventDefault();if(busy)return;dock('load','err','prog');err();
  busy=true;cancelled=false;lock(true);stage('Contacting YouTube');let f,done;
  try{done=await call('/api/youtube',{url:$('url').value,quality:+$('res').value});
   stage('Opening the video');const v=await fetch('/api/video/'+done.id);if(!v.ok)throw Error('The downloaded video is no longer available. Try again.');
@@ -267,7 +340,19 @@ $('yt').onsubmit=async e=>{e.preventDefault();if(busy)return;err();
  }catch(x){err(cancelled?'Stopped.':x.message);$('prog').hidden=true}
  busy=false;active=null;lock(false);draw();
  if(f){await load(f,2048);if(file===f){transcript=done.transcript;videoTitle=done.title;$('meta').textContent=done.title+' | '+$('meta').textContent.replace('YouTube.mp4, ','')}}};
-$('stop').onclick=()=>{cancelled=true;active?.cancel()};
+const demo=()=>{$('demo').style.font=capFont(34*$('capsize').value,$('font').value)};
+let fontNow='';fontOptions($('font'),'');demo();
+$('capsize').oninput=()=>{$('capout').textContent=Math.round($('capsize').value*100)+'%';demo()};
+function pickFont(n){if(n&&!FONTS.includes(n)){FONTS.push(n);FONTS.sort();document.querySelectorAll('.card select').forEach(e=>fontOptions(e,e.value))}fontNow=n;fontOptions($('font'),n);demo()}
+$('font').onchange=async()=>{dock('settings','err');err();try{pickFont(await useFont($('font').value))}catch(e){$('font').value=fontNow;err(e.message)}};
+$('addfont').onclick=async()=>{dock('settings','err');err();if(!cleanFont($('fontname').value))return err('Type a font name first.');
+ try{pickFont(await useFont($('fontname').value));$('fontname').value=''}catch(e){err(e.message)}};
+$('fontname').onkeydown=e=>{if(e.key==='Enter')$('addfont').click()};
+$('fontfile').onclick=()=>$('ff').click();
+$('ff').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;dock('settings','err');err();
+ try{const n=cleanFont(f.name.replace(/\.\w+$/,''))||'My font',face=new FontFace(n,await f.arrayBuffer(),{weight:'900'});await face.load();document.fonts.add(face);loadedFonts.add(n);pickFont(n)}catch{err('This file is not a font the browser can read. Use a TTF, OTF or WOFF file.')}};
+$('see').onclick=()=>$('gal').closest('section').scrollIntoView({behavior:'smooth'});
+$('stop2').onclick=$('stop').onclick=()=>{cancelled=true;active?.cancel()};
 const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n});
 async function crc32(blob){let c=-1;const rd=blob.stream().getReader();for(;;){const{value,done}=await rd.read();if(done)return~c>>>0;for(let i=0;i<value.length;i++)c=CRC[(c^value[i])&255]^c>>>8}}
 // Uncompressed ZIP made of Blob references, so any number of reels fits without loading them all into memory.
@@ -283,5 +368,12 @@ async function makeZip(files){
  return new Blob([...parts,...dir,e],{type:'application/zip'})}
 async function zipAll(){const files=[];for(const r of reels){files.push([name(r)+'.mp4',r.blob]);if(r.subs.length)files.push([name(r)+'.srt',new Blob([srt(r)])])}
  save(await makeZip(files),'AI_Reels_Export.zip')}
-$('zip').onclick=()=>{if(!busy)zipAll().catch(e=>err(e.message))};
+// Changes that were only previewed are saved first, so a download always matches what is on screen.
+async function saveReel(r){const w=oneWord(r.draft??r.caption),old=r.caption;
+ if(!w)throw Error(`Type a one-word caption for ${name(r)}.`);
+ if(taken(r).has(w))throw Error(`Another reel already uses ${w}. Choose a different word.`);
+ r.caption=w;try{await render(r)}catch(e){r.draft=w;r.caption=old;throw e}r.draft=null}
+async function savePending(){for(const r of reels)if(r.dirty){check();await saveReel(r)}}
+$('zip').onclick=()=>job(async()=>{await savePending();stage('Building ZIP');await zipAll();return `The ZIP with ${reels.length} reel${reels.length>1?'s':''} is in your downloads.`},true);
+$('applyall').onclick=()=>job(async()=>{for(const r of reels){r.font=$('font').value;r.cap=+$('capsize').value;r.dirty=true}await savePending();return 'The font and size are now on every reel.'},true);
 </script></html>
