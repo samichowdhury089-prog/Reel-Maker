@@ -1,54 +1,55 @@
 # Reel Maker
 
-Paste a YouTube link, get vertical (9:16) reels with a bold one-word caption, ready to download as one ZIP.
+Turn a long YouTube video into short vertical reels, each with a bold one-word caption. It's free and runs on your own computer.
 
-> [!WARNING]
-> **Check these requirements before you start**
->
-> - **Computer:** a Mac or a 64-bit Windows PC. It does not run on phones or tablets.
-> - **Memory:** 16 GB recommended for AI mode. Less may be slow or fail; Custom mode needs far less.
-> - **Free disk space:** about 6 GB (3 GB of AI models, plus the tools and room for videos).
-> - **Browser:** Chrome or Edge.
-> - **Internet:** needed for the first setup and for YouTube links.
-> - **Installs software:** the start file asks first, then installs Node.js, ffmpeg, llama.cpp and whisper.cpp (all free). On a Mac without Homebrew it installs that too, which needs your Mac password.
-> - **First run is slow:** the downloads can take from several minutes to over half an hour.
+## [⬇️ Download Reel Maker](https://github.com/samichowdhury089-prog/Reel-Maker/archive/refs/heads/main.zip)
 
-## Run it
+You can ignore the list of files above. Just click the download link and follow the steps for your computer.
 
-1. On GitHub choose **Code > Download ZIP**, then unzip it.
-2. Double-click the start file:
-   - **Mac**: `Start Reel Maker.command`
-   - **Windows**: `Start Reel Maker.bat`
-3. Say yes to the installs the first time. Your browser then opens Reel Maker.
+![The Reel Maker page](app/guide/reel-maker.png)
 
-Keep the window open while you use it; close it to stop.
+> [!IMPORTANT]
+> **You need:** a Mac or Windows computer (not a phone), Chrome or Edge, internet, and about 6 GB of free space. For AI mode, 16 GB of memory is recommended.
 
-**Security warning the first time?** Mac: open System Settings > Privacy & Security and choose *Open Anyway*. Windows: choose *More info > Run anyway*.
+## Start it on a Mac
 
-Prefer the terminal? Install Node.js 22+, ffmpeg, llama.cpp and whisper.cpp yourself, run `npm start` and open http://localhost:3000.
+1. Open your **Downloads** folder and open the **Reel-Maker-main** folder. If you only see a ZIP file, double-click it first.
+2. Double-click **Start on Mac**.
+3. The first time, your Mac will block it. Click **Done**, open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+4. When it asks to install the free tools, press **Return**. If it asks for your Mac password, type it and press **Return**. Nothing shows while you type; that is normal.
 
-## Two modes
+## Start it on Windows
 
-- **Custom**: choose a start and end, add as many reels as you like, then generate.
-- **AI**: finds every usable moment in the video and makes a reel from each. Type the length you want, from 10 to 300 seconds; the default is 45. The AI runs on your own computer: no account, no API key, no cost.
+1. In your **Downloads** folder, right-click the ZIP file and choose **Extract All**.
+2. Open the new folder and double-click **Start on Windows**.
+3. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**.
+4. When it asks to install the free tools, press **Enter**. If Windows asks for permission, click **Yes**.
 
-When the reels are done, check them and change the caption, font, size, zoom or position on each reel's card. Then press **Download ZIP** above the reels.
+**The first start can take from a few minutes to over half an hour.** After that it opens quickly. Reel Maker opens in your browser by itself. Keep the small black or white window open while you work; close it when you are finished.
 
-Each reel's caption is unique. For the font, choose one from the list, type the name of any font on your computer or on Google Fonts, or use a font file.
+## Make your reels
 
-## The free AI
+1. **Add a video.** Paste a YouTube link and click **Load video**.
+2. **Choose settings.** You can skip this step.
+3. **Make reels.**
+   - **AI** finds the good moments for you. Type how long each reel may be, then click **Generate all reels**. The first time, it downloads the AI (2.5 to 3 GB).
+   - **Custom** lets you choose. Type a start and an end, such as `1:30` and `2:15`, then click **Generate reels**.
+4. **Check and download.** Change any caption, font, size or zoom you like, then click **Download ZIP**. Your reels are in your Downloads folder.
 
-| Job | Tool | Model | Download |
-| --- | --- | --- | --- |
-| Choosing moments, captions, subtitle translation | llama.cpp (MIT) | Qwen3 4B (Apache 2.0) | 2.5 GB |
-| Speech to text, only when YouTube has no subtitles | whisper.cpp (MIT) | Whisper large-v3-turbo (MIT) | 0.6 GB |
+**Download your reels before you close or refresh the page.** They are not saved anywhere else.
 
-The models are downloaded into `models/` on first use. Tested on a Mac with 16 GB of memory; the AI model uses about 3 GB while it works.
+## If something goes wrong
 
-Bengali subtitle translation is slow (about a minute per reel) and often inaccurate, so check it before posting.
+| Problem | What to do |
+| --- | --- |
+| The page says Reel Maker has stopped | Double-click the start file again |
+| A YouTube video will not load | Check the link, and use a public video. If no video loads, delete the `bin` folder inside `app` and start again |
+| AI mode fails or is very slow | Close other programs, or use Custom mode |
+| Bengali subtitles look wrong | The automatic translation is rough, so check it before posting |
+| You want the newest version | Download it again. To skip the big AI download, move the `models` folder from the old `app` folder into the new one |
 
-## Good to know
+Only use videos you own or have permission to reuse.
 
-- Only use videos you own or have permission to reuse.
-- Run this on your own computer. YouTube usually blocks downloads from cloud hosts, and the page needs `server.js` for YouTube links.
-- If YouTube downloads stop working, delete the `bin` folder and start again to get the newest yt-dlp.
+---
+
+For developers: see [app/TECHNICAL.md](app/TECHNICAL.md).

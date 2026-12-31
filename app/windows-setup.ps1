@@ -1,4 +1,4 @@
-# Used by "Start Reel Maker.bat".
+# Used by "Start on Windows.bat".
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Set-Location $PSScriptRoot

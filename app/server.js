@@ -193,7 +193,7 @@ process.on('exit', () => { ai.stop(); fs.rmSync(TMP, { recursive: true, force: t
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit());
 
 (async () => {
-  if (!works('ffmpeg', '-version')) throw Error('ffmpeg is missing. Use the "Start Reel Maker" file, or install it first (Mac: brew install ffmpeg).');
+  if (!works('ffmpeg', '-version')) throw Error('ffmpeg is missing. Use the "Start on Mac" or "Start on Windows" file, or install it first (Mac: brew install ffmpeg).');
   ytdlp = await findYtdlp();
   for (const last = PORT + 10; ; PORT++) {
     const e = await new Promise(done => server.once('error', done).listen(PORT, '127.0.0.1', () => done()));

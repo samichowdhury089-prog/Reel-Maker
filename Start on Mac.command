@@ -1,6 +1,6 @@
 #!/bin/bash
 # Double-click on a Mac: installs what is missing, starts Reel Maker and opens the browser.
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/app" || { echo "The app folder is missing. Keep this file next to the app folder."; exit 1; }
 finish() { echo; read -n 1 -s -r -p "Press any key to close this window."; echo; exit 1; }
 find_brew() { for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && eval "$("$b" shellenv)" && return 0; done; return 1; }
 node_ok() { command -v node >/dev/null && node -e 'process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)'; }

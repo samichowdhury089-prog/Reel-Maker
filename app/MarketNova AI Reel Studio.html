@@ -218,7 +218,7 @@ const lock=on=>['ai','make','add','fetch','pick','zip','applyall','addfont','fon
 const newReel=(start,end,title,caption,subs=[])=>({n:++count,start,end,title:title||'',caption,subs,fx:.5,fy:.5,zoom:1,cap:+$('capsize').value,font:$('font').value});
 // Finished reels survive a stop or an error.
 async function renderAll(clips){for(const r of clips){check();await render(r);reels.push(r);draw()}}
-const needServer=()=>{if(!location.protocol.startsWith('http'))throw Error('This needs the local server. Run "npm start" in the project folder, then open http://localhost:3000.')};
+const needServer=()=>{if(!location.protocol.startsWith('http'))throw Error('Open Reel Maker with the "Start on Mac" or "Start on Windows" file, not by opening this page directly.')};
 // Calls the local server, which answers with progress lines and then a result. Stop cancels it.
 async function call(path,body){
  needServer();check();const ac=new AbortController();active={cancel:()=>ac.abort()};
@@ -228,7 +228,7 @@ async function call(path,body){
   for(;;){const{value,done}=await rd.read();if(done)break;const lines=(buf+value).split('\n');buf=lines.pop();
    for(const l of lines){const m=JSON.parse(l);if(m.error)throw Error(m.error);if('result'in m)return m.result;stage(m.stage+(m.progress==null?'':` (${Math.round(m.progress*100)}%)`),m.progress)}}
   throw Error('The local server stopped early. Try again.');
- }catch(e){throw e instanceof TypeError?Error('Cannot reach the local server. Is "npm start" still running?'):e}
+ }catch(e){throw e instanceof TypeError?Error('Reel Maker has stopped. Double-click the Start file again, then try once more.'):e}
  finally{active=null}}
 const ask=(system,user,props)=>call('/api/ai/ask',{system,user,schema:{type:'object',properties:props,required:Object.keys(props),additionalProperties:false}});
 async function transcribe(){
