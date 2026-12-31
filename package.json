@@ -1,0 +1,8 @@
+{
+  "name": "reel-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn YouTube videos into captioned vertical reels",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" }
+}
