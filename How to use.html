@@ -19,6 +19,7 @@
 <li>If a blue &quot;Windows protected your PC&quot; box appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
 <li>When it asks to install the free tools, press <strong>Enter</strong>. If Windows asks for permission, click <strong>Yes</strong>.</li>
 </ol>
+<p><strong>You only do this once.</strong> It installs Reel Maker and adds a <strong>Reel Maker</strong> icon to your Desktop and Start menu. From then on, just double-click that icon. You can delete the ZIP file and the extracted folder.</p>
 <p><strong>The first start can take from a few minutes to over half an hour.</strong> After that it opens quickly. Reel Maker opens in your browser by itself. Keep the small black or white window open while you work; close it when you are finished.</p>
 <h2>Make your reels</h2>
 <ol>
@@ -42,11 +43,11 @@
 </thead>
 <tbody><tr>
 <td>The page says Reel Maker has stopped</td>
-<td>Double-click the start file again</td>
+<td>Windows: double-click the <strong>Reel Maker</strong> icon. Mac: double-click <strong>Start on Mac</strong> again</td>
 </tr>
 <tr>
 <td>A YouTube video will not load</td>
-<td>Check the link, and use a public video. If no video loads, delete the <code>bin</code> folder inside <code>app</code> and start again</td>
+<td>Check the link, and use a public video. If no video loads, delete the <code>bin</code> folder and start again. Windows: paste <code>%LOCALAPPDATA%\ReelMaker\data</code> into the File Explorer address bar to find it. Mac: it is inside <code>app</code></td>
 </tr>
 <tr>
 <td>AI mode fails or is very slow</td>
@@ -58,7 +59,11 @@
 </tr>
 <tr>
 <td>You want the newest version</td>
-<td>Download it again. To skip the big AI download, move the <code>models</code> folder from the old <code>app</code> folder into the new one</td>
+<td>Download it again. Windows: extract it and double-click <strong>Start on Windows</strong> once; your AI models are kept. Mac: to skip the big AI download, move the <code>models</code> folder from the old <code>app</code> folder into the new one</td>
+</tr>
+<tr>
+<td>You want to remove Reel Maker from Windows</td>
+<td>Delete the <strong>Reel Maker</strong> icons, then paste <code>%LOCALAPPDATA%</code> into the File Explorer address bar and delete the <code>ReelMaker</code> folder</td>
 </tr>
 </tbody></table>
 <p>Only use videos you own or have permission to reuse.</p>

@@ -19,7 +19,7 @@ async function findYtdlp() {
   if (works('yt-dlp', '--version')) return 'yt-dlp';
   const asset = { darwin: 'yt-dlp_macos', win32: 'yt-dlp.exe', linux: process.arch === 'arm64' ? 'yt-dlp_linux_aarch64' : 'yt-dlp_linux' }[process.platform];
   if (!asset) throw Error('Install yt-dlp and make sure it is on your PATH.');
-  const file = path.join(__dirname, 'bin', asset);
+  const file = path.join(process.env.REEL_MAKER_DATA || __dirname, 'bin', asset);
   if (fs.existsSync(file)) return file;
   console.log('First run: downloading yt-dlp (the YouTube downloader)...');
   const get = async name => {

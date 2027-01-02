@@ -4,7 +4,7 @@ const fs = require('fs'), net = require('net'), path = require('path'), crypto =
 const { spawn } = require('child_process');
 const { pipeline } = require('stream/promises');
 
-const DIR = path.join(__dirname, 'models');
+const DIR = path.join(process.env.REEL_MAKER_DATA || __dirname, 'models');
 const LLM = {
   label: 'AI model', file: 'Qwen3-4B-Q4_K_M.gguf', size: 2497280256,
   url: 'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf',

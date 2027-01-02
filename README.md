@@ -25,6 +25,8 @@ You can ignore the list of files above. Just click the download link and follow 
 3. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**.
 4. When it asks to install the free tools, press **Enter**. If Windows asks for permission, click **Yes**.
 
+**You only do this once.** It installs Reel Maker and adds a **Reel Maker** icon to your Desktop and Start menu. From then on, just double-click that icon. You can delete the ZIP file and the extracted folder.
+
 **The first start can take from a few minutes to over half an hour.** After that it opens quickly. Reel Maker opens in your browser by itself. Keep the small black or white window open while you work; close it when you are finished.
 
 ## Make your reels
@@ -42,11 +44,12 @@ You can ignore the list of files above. Just click the download link and follow 
 
 | Problem | What to do |
 | --- | --- |
-| The page says Reel Maker has stopped | Double-click the start file again |
-| A YouTube video will not load | Check the link, and use a public video. If no video loads, delete the `bin` folder inside `app` and start again |
+| The page says Reel Maker has stopped | Windows: double-click the **Reel Maker** icon. Mac: double-click **Start on Mac** again |
+| A YouTube video will not load | Check the link, and use a public video. If no video loads, delete the `bin` folder and start again. Windows: paste `%LOCALAPPDATA%\ReelMaker\data` into the File Explorer address bar to find it. Mac: it is inside `app` |
 | AI mode fails or is very slow | Close other programs, or use Custom mode |
 | Bengali subtitles look wrong | The automatic translation is rough, so check it before posting |
-| You want the newest version | Download it again. To skip the big AI download, move the `models` folder from the old `app` folder into the new one |
+| You want the newest version | Download it again. Windows: extract it and double-click **Start on Windows** once; your AI models are kept. Mac: to skip the big AI download, move the `models` folder from the old `app` folder into the new one |
+| You want to remove Reel Maker from Windows | Delete the **Reel Maker** icons, then paste `%LOCALAPPDATA%` into the File Explorer address bar and delete the `ReelMaker` folder |
 
 Only use videos you own or have permission to reuse.
 
